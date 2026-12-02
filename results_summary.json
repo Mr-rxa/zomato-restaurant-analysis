@@ -1,0 +1,221 @@
+{
+  "data": {
+    "raw_reviews": 10000,
+    "duplicates_removed": 36,
+    "non_numeric_rating_removed": 3,
+    "clean_reviews": 9961,
+    "restaurants_in_metadata": 105,
+    "restaurants_with_reviews": 100
+  },
+  "h1": {
+    "p": 0.0012983033499001078,
+    "cliffs_delta": 0.04190400302799424,
+    "mean_with": 3.8633383761976803,
+    "mean_without": 3.5358485836049134
+  },
+  "h2": {
+    "rho": 0.38261181045369264,
+    "p": 8.544462215836537e-05,
+    "ci": [
+      0.1986348913398389,
+      0.557205718315784
+    ],
+    "kruskal_p": 0.00011831979479589504
+  },
+  "h3": {
+    "p": 0.025633363029770307,
+    "cliffs_delta": 0.026820867874367327,
+    "median_neg": 34.0,
+    "median_pos": 33.0
+  },
+  "feature_selection": [
+    {
+      "candidate": "A. TF-IDF text only (all terms)",
+      "cv_macro_f1_mean": 0.9422,
+      "cv_macro_f1_std": 0.0041
+    },
+    {
+      "candidate": "B. TF-IDF + chi2 top 2000 terms",
+      "cv_macro_f1_mean": 0.9336,
+      "cv_macro_f1_std": 0.0054
+    },
+    {
+      "candidate": "C. TF-IDF + numeric side-features",
+      "cv_macro_f1_mean": 0.9385,
+      "cv_macro_f1_std": 0.006
+    }
+  ],
+  "dimred": {
+    "full": 0.9421739357271045,
+    "svd300": 0.9335617205590255
+  },
+  "imbalance": [
+    {
+      "class_weight": "None",
+      "macro_f1": 0.9278,
+      "neg_recall": 0.8449,
+      "neg_precision": 0.9494,
+      "roc_auc": 0.9867
+    },
+    {
+      "class_weight": "balanced",
+      "macro_f1": 0.9422,
+      "neg_recall": 0.9421,
+      "neg_precision": 0.8945,
+      "roc_auc": 0.9867
+    }
+  ],
+  "model_board": [
+    {
+      "model": "Majority class",
+      "stage": "baseline",
+      "accuracy": 0.719,
+      "balanced_acc": 0.5,
+      "macro_f1": 0.418,
+      "roc_auc": 0.5,
+      "neg_precision": 0.0,
+      "neg_recall": 0.0,
+      "neg_f1": 0.0
+    },
+    {
+      "model": "VADER lexicon",
+      "stage": "baseline",
+      "accuracy": 0.882,
+      "balanced_acc": 0.835,
+      "macro_f1": 0.848,
+      "roc_auc": 0.929,
+      "neg_precision": 0.83,
+      "neg_recall": 0.728,
+      "neg_f1": 0.776
+    },
+    {
+      "model": "Logistic Regression",
+      "stage": "default",
+      "accuracy": 0.948,
+      "balanced_acc": 0.943,
+      "macro_f1": 0.937,
+      "roc_auc": 0.986,
+      "neg_precision": 0.889,
+      "neg_recall": 0.933,
+      "neg_f1": 0.91
+    },
+    {
+      "model": "Logistic Regression",
+      "stage": "tuned",
+      "accuracy": 0.956,
+      "balanced_acc": 0.947,
+      "macro_f1": 0.946,
+      "roc_auc": 0.987,
+      "neg_precision": 0.919,
+      "neg_recall": 0.926,
+      "neg_f1": 0.923
+    },
+    {
+      "model": "Complement NB",
+      "stage": "default",
+      "accuracy": 0.952,
+      "balanced_acc": 0.934,
+      "macro_f1": 0.939,
+      "roc_auc": 0.985,
+      "neg_precision": 0.932,
+      "neg_recall": 0.894,
+      "neg_f1": 0.912
+    },
+    {
+      "model": "Complement NB",
+      "stage": "tuned",
+      "accuracy": 0.952,
+      "balanced_acc": 0.934,
+      "macro_f1": 0.939,
+      "roc_auc": 0.985,
+      "neg_precision": 0.932,
+      "neg_recall": 0.894,
+      "neg_f1": 0.912
+    },
+    {
+      "model": "Linear SVM",
+      "stage": "default",
+      "accuracy": 0.955,
+      "balanced_acc": 0.943,
+      "macro_f1": 0.944,
+      "roc_auc": 0.986,
+      "neg_precision": 0.925,
+      "neg_recall": 0.914,
+      "neg_f1": 0.92
+    },
+    {
+      "model": "Linear SVM",
+      "stage": "tuned",
+      "accuracy": 0.957,
+      "balanced_acc": 0.951,
+      "macro_f1": 0.947,
+      "roc_auc": 0.987,
+      "neg_precision": 0.912,
+      "neg_recall": 0.937,
+      "neg_f1": 0.924
+    }
+  ],
+  "cv_scores": {
+    "Logistic Regression": 0.9465964116458512,
+    "Complement NB": 0.9368775939312407,
+    "Linear SVM": 0.9477178638420524
+  },
+  "selected_model": "Linear SVM",
+  "final_test": {
+    "dup_share": 0.09833237492811961,
+    "macro_f1_unseen_text": 0.9450446622544536,
+    "model": "Linear SVM",
+    "macro_f1": 0.9470810271940833,
+    "ci": [
+      0.9353269009912919,
+      0.9575359517523894
+    ],
+    "roc_auc": 0.9873447852760736,
+    "n_test": 1739,
+    "stratified_cv": 0.9498083083361039,
+    "grouped_cv": 0.9459693896914647
+  },
+  "top_terms": {
+    "negative": [
+      "not",
+      "bad",
+      "pathetic",
+      "no",
+      "worst",
+      "poor",
+      "disappointed",
+      "order",
+      "disappointing",
+      "horrible",
+      "average",
+      "instead"
+    ],
+    "positive": [
+      "best",
+      "love",
+      "awesome",
+      "great",
+      "amaze",
+      "delicious",
+      "not bad",
+      "nice",
+      "must",
+      "very good",
+      "try",
+      "yummy"
+    ]
+  },
+  "clustering": {
+    "k": 3,
+    "silhouette": 0.25845132122765596,
+    "stability_ari": 0.7323484573883055,
+    "km_vs_ward_ari": 0.30955623322870573,
+    "features": [
+      "log_cost",
+      "mean_rating",
+      "n_cuisines",
+      "avg_len_w",
+      "pic_rate"
+    ]
+  }
+}
