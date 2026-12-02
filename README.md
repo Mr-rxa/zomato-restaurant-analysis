@@ -1,7 +1,6 @@
 # Zomato Hyderabad: Review Sentiment Analysis & Restaurant Clustering
 
-**Author:** Rahul (B.Tech IT) | **Type:** EDA + NLP classification + unsupervised clustering | **Repo:** replace with your GitHub URL after pushing
-
+**Author:** Rahul (B.Tech IT) | **Type:** EDA + NLP classification + unsupervised clustering | **Repo:** https://github.com/Mr-rxa/zomato-restaurant-analysis
 ## Question
 Can the sentiment of a Zomato review be detected from its text, and which segments exist among Hyderabad restaurants?
 
